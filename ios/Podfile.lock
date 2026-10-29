@@ -2580,7 +2580,7 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   ExitApp: 96da908c77969e1e52ba13be1d6233bf1d0101a8
   FBLazyVector: b3e7ad108f0d882e30445c5527d774e3fd432f3d
-  hermes-engine: f85e3eaffb6cf124b5fc5468662994df7ceb4042
+  hermes-engine: 7062e93e861c2d7ae77f694f5f19a7791b90c0cb
   libavif: 84bbb62fb232c3018d6f1bab79beea87e35de7b7
   libdav1d: 23581a4d8ec811ff171ed5e2e05cd27bad64c39f
   libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
@@ -2662,7 +2662,7 @@ SPEC CHECKSUMS:
   ReactNativeDependencies: fa0a54b3f5319ae0e3b9aff32bfee7a424b88e66
   RNFastImage: e133564dda52e2d7907545443f5fd2d4982415be
   RNGestureHandler: 953af68599a35f425ea962dda2ee15ee4e3ca719
-  RNPermissions: 5ec7dcb69adee9231f6f3ed182d1faf3d373cba0
+  RNPermissions: 7f13f88cd5e1d95035b2cd775bbddacdeed57bdc
   RNReanimated: fcf6a8cdd698fb09a811a8d6c5bcfe36575d965d
   RNScreens: 991cc417cd396602a6cf59a42139e5a9d91462a9
   RNSVG: 6cae8d4082913be2eb43eaec2a456222c42195ed
@@ -2672,6 +2672,6 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: 0e06e365080397465cc73a7a9b472d8a3bd0f377
   Yoga: fe50ab299e578f397fef753cf309c6703a4db29b
 
-PODFILE CHECKSUM: 7106295a6dd5024b153eb09c134e8465cca32912
+PODFILE CHECKSUM: 538159cfafcbeca75b23a1ff36624cdf347421db
 
 COCOAPODS: 1.16.2
