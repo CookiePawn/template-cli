@@ -9,6 +9,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
   var reactNativeDelegate: ReactNativeDelegate?
   var reactNativeFactory: RCTReactNativeFactory?
+  var launchOptions: [UIApplication.LaunchOptionsKey: Any]?
 
   func application(
     _ application: UIApplication,
@@ -20,16 +21,68 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     reactNativeDelegate = delegate
     reactNativeFactory = factory
+    self.launchOptions = launchOptions
 
-    window = UIWindow(frame: UIScreen.main.bounds)
+    return true
+  }
+}
 
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+  var window: UIWindow?
+
+  func scene(
+    _ scene: UIScene,
+    willConnectTo session: UISceneSession,
+    options connectionOptions: UIScene.ConnectionOptions
+  ) {
+    guard let windowScene = scene as? UIWindowScene,
+      let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+      let factory = appDelegate.reactNativeFactory
+    else { return }
+
+    // Scene connection options carry links when the app is launched from a URL.
+    var launchOptions = appDelegate.launchOptions ?? [:]
+    if let urlContext = connectionOptions.urlContexts.first {
+      launchOptions[.url] = urlContext.url
+      launchOptions[.sourceApplication] = urlContext.options.sourceApplication
+      launchOptions[.annotation] = urlContext.options.annotation
+    }
+    if let userActivity = connectionOptions.userActivities.first {
+      launchOptions[.userActivityDictionary] = [
+        UIApplication.LaunchOptionsKey.userActivityType.rawValue: userActivity.activityType,
+        "UIApplicationLaunchOptionsUserActivityKey": userActivity
+      ]
+    }
+
+    let window = UIWindow(windowScene: windowScene)
+    self.window = window
+    // Keep compatibility with RN modules that still read the app delegate's window.
+    appDelegate.window = window
     factory.startReactNative(
       withModuleName: "templateCli",
       in: window,
       launchOptions: launchOptions
     )
+    appDelegate.launchOptions = nil
+  }
 
-    return true
+  func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+    for context in URLContexts {
+      var options: [UIApplication.OpenURLOptionsKey: Any] = [
+        .openInPlace: context.options.openInPlace
+      ]
+      options[.sourceApplication] = context.options.sourceApplication
+      options[.annotation] = context.options.annotation
+      _ = RCTLinkingManager.application(
+        UIApplication.shared, open: context.url, options: options
+      )
+    }
+  }
+
+  func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+    _ = RCTLinkingManager.application(
+      UIApplication.shared, continue: userActivity, restorationHandler: { _ in }
+    )
   }
 }
 
