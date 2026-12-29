@@ -8,3 +8,8 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+-keep class com.basic19.monocial.BuildConfig { *; }
+
+-keep class androidx.work.impl.WorkDatabase_Impl {
+    public <init>();
+}
